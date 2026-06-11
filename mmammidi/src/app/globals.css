@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════════════════════
+   MMAMMIDI · DESIGN TOKENS
+   The whole brand palette lives here — tweak once, changes everywhere.
+   ════════════════════════════════════════════════════════════════ */
+@theme {
+  /* ── Brand palette ─────────────────────────────────────────── */
+  --color-ink: #18120e; /* page background · deep espresso */
+  --color-coal: #1f1813; /* alternating section background */
+  --color-clay: #2a2019; /* card surfaces */
+  --color-clay-2: #352923; /* raised / hover surfaces */
+  --color-cream: #f6eede; /* primary text on dark */
+  --color-sand: #cabda7; /* secondary text */
+  --color-stone: #9a9080; /* faint text, captions */
+  --color-gold: #d6a84e; /* brand accent */
+  --color-gold-2: #eed396; /* light gold for gradients */
+  --color-ember: #c2562a; /* chakalaka orange · decorative */
+  --color-leaf: #5a683b; /* morogo green · decorative */
+
+  /* ── Motion ────────────────────────────────────────────────── */
+  --animate-rot-slower: rot 70s linear infinite;
+  --animate-floaty: floaty 6s ease-in-out infinite alternate;
+  --animate-ping-pin: ping-pin 2.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+
+  @keyframes rot {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes floaty {
+    from {
+      transform: translateY(-6px);
+    }
+    to {
+      transform: translateY(7px);
+    }
+  }
+  @keyframes ping-pin {
+    0% {
+      transform: scale(0.4);
+      opacity: 0.7;
+    }
+    80%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+}
+
+/* Fonts are injected by next/font in layout.tsx as CSS variables. */
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem; /* keep anchored sections clear of the fixed nav */
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Visitors who prefer reduced motion skip the intro entirely. */
+  @media (prefers-reduced-motion: reduce) {
+    #intro-overlay {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  /* Fine film-grain texture laid over dark sections — pure SVG, no image files. */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.7'/></svg>");
+    background-size: 180px 180px;
+  }
+
+  /* Thin gold hairline divider */
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-gold) 45%, transparent),
+      transparent
+    );
+  }
+
+  /* Outlined marquee lettering */
+  .text-outline-gold {
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-gold) 50%, transparent);
+  }
+}
