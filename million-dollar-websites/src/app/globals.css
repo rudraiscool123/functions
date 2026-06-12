@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nav-height: 76px;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-ink text-cream font-body antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(215, 169, 78, 0.85);
+  color: #07080c;
+}
+
+/* Anchored sections clear the fixed navbar */
+section[id] {
+  scroll-margin-top: calc(var(--nav-height) + 12px);
+}
+
+/* Accessible, on-brand focus states */
+:focus-visible {
+  outline: 2px solid #e6c27c;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Thin luxury scrollbar */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07080c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2d38;
+    border-radius: 8px;
+    border: 2px solid #07080c;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8c6220;
+  }
+}
+
+@layer utilities {
+  /* Champagne-gold gradient text */
+  .text-gold-gradient {
+    background-image: linear-gradient(110deg, #f6e7c1 10%, #e6c27c 45%, #d7a94e 70%, #efd9a7 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Geometric pattern inspired by Botswana basket weaving */
+  .pattern-tswana {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E6C27C' stroke-width='1'%3E%3Cpath d='M0 28 L14 14 L28 28 L14 42 Z'/%3E%3Cpath d='M28 28 L42 14 L56 28 L42 42 Z'/%3E%3Cpath d='M14 14 L28 0 L42 14'/%3E%3Cpath d='M14 42 L28 56 L42 42'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+  }
+
+  /* Zigzag strip — like the rim of a woven basket */
+  .pattern-zigzag {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 12 L6 2 L12 12 L18 2 L24 12' fill='none' stroke='%23E6C27C' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 24px 12px;
+    background-repeat: repeat-x;
+  }
+
+  /* Cinematic film grain */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  /* Horizontal hairline that fades at both ends */
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgba(230, 194, 124, 0.35), transparent);
+    height: 1px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Browser-mockup skeleton bars */
+  .skeleton-line {
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-float-slower,
+  .animate-scroll-hint,
+  .animate-shimmer,
+  .animate-pulse-dot {
+    animation: none !important;
+  }
+}
